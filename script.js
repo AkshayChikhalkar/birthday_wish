@@ -204,11 +204,17 @@ window.addEventListener("resize", () => {
   syncBackgroundVolumeFromConfig();
 });
 
+/** Profiles reachable via URL (`?p=` / path). Other JSON files stay in `profiles/` but are not linked. */
+const PUBLIC_PROFILE_SLUGS = new Set(["default", "joern"]);
+
 function getRequestedProfileSlug() {
   const querySlug = new URLSearchParams(window.location.search).get("p");
   const pathSlug = window.location.pathname.split("/").filter(Boolean)[0];
   const raw = (querySlug || pathSlug || "default").trim().toLowerCase();
-  return /^[a-z0-9-]+$/.test(raw) ? raw : "default";
+  if (!/^[a-z0-9-]+$/.test(raw)) {
+    return "default";
+  }
+  return PUBLIC_PROFILE_SLUGS.has(raw) ? raw : "default";
 }
 
 async function playWelcomeSequence() {

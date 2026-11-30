@@ -19,7 +19,9 @@
         var guessedSlug = trailingSegments.length ? trailingSegments[trailingSegments.length - 1] : "";
         var indexPath = basePath + "index.html";
         var params = new URLSearchParams(search);
-        var validSlug = /^[a-z0-9-]+$/.test(guessedSlug);
+        // Only publicly linked profiles get a path → ?p= redirect.
+        var publicSlugs = { default: true, joern: true };
+        var validSlug = /^[a-z0-9-]+$/.test(guessedSlug) && publicSlugs[guessedSlug];
         if (!params.get("p") && validSlug && guessedSlug !== "index" && guessedSlug !== "index.html" && guessedSlug !== "404" && guessedSlug !== "404.html") {
           params.set("p", guessedSlug);
         }
