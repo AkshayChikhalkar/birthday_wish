@@ -1,9 +1,9 @@
 {
   "recipientName": "Jörn Bollhöfer",
-  "agentName": "Banane",
+  "agentName": "Banana",
   "recipientDob": "30-11-1994",
   "profilePhoto": "./assets/profile/profile-joern.png",
-  "clearanceLevel": "OMEGA-BANANE",
+  "clearanceLevel": "OMEGA-BANANA",
   "agentStatus": "ACTIVE (SLIGHTLY PEELING)",
   "agentCode": "JB-3011",
   "agentAddress": "CLASSIFIED // SAFEHOUSE REDACTED",
@@ -27,28 +27,28 @@
     { "label": "Speciality", "key": "speciality" },
     { "label": "Clearance", "key": "clearance" },
     { "label": "Status", "key": "status" },
-    { "label": "Intelligence Level", "value": "Architect brain. Banane soul." },
+    { "label": "Intelligence Level", "value": "Architect brain. Banana soul." },
     { "label": "Fitness Level", "value": "Walks the site. Skips the stairs." },
     { "label": "Energy Level", "value": "200% after playlist warm-up" },
     { "label": "Favorite Intel", "key": "favoriteIntel" }
   ],
   "authDeniedMessages": [
-    "ACCESS DENIED. Agent Banane, that password failed the building inspection.",
+    "ACCESS DENIED. Agent Banana, that password failed the building inspection.",
     "ACCESS DENIED. Zoning board says: try again.",
-    "ACCESS DENIED. Nice try. The Banane remains sealed."
+    "ACCESS DENIED. Nice try. The Banana remains sealed."
   ],
   "celebrationTitles": [
-    "Operation: Banane Rising",
-    "Mission Accomplished, Agent Banane",
+    "Operation: Banana Rising",
+    "Mission Accomplished, Agent Banana",
     "CLASSIFIED: Permit to Party — Approved"
   ],
   "preMissionDiagnostics": [
     "> checking structural integrity of the dance floor...",
     "> approving temporary joy in all districts...",
-    "> warning: Banane levels approaching illegal..."
+    "> warning: Banana levels approaching illegal..."
   ],
-  "greeting": "Guten Abend",
-  "introLine": "Attention Agent Banane: birthday protocol engaged. Your blueprints are irrelevant. Happiness has been rezoned as mandatory.",
+  "greeting": "Good evening",
+  "introLine": "Attention Agent Banana: birthday protocol engaged. Your blueprints are irrelevant. Happiness has been rezoned as mandatory.",
   "yearLinePrefix": "As of this moment, you are officially entering Year",
   "objectivesHeading": "Mission objectives:",
   "objectives": [
@@ -57,12 +57,12 @@
     "Upgrade the year to something your future self would stamp APPROVED."
   ],
   "acceptanceLine": "If you choose to accept this mission, your {ageOrdinal} year will be your boldest design yet.",
-  "selfDestructLineTemplate": "This message will self-destruct in {seconds} seconds. The Banane will not.",
+  "selfDestructLineTemplate": "This message will self-destruct in {seconds} seconds. The Banana will not.",
   "countdownSeconds": 5,
   "countdownBeepFromSeconds": 5,
   "messageStartDelayMs": 2500,
   "narrationFile": "./assets/narration/narration-joern.mp3",
   "narrationVoice": "en-US-ChristopherNeural",
   "narrationRate": "-5%",
-  "closingLine": "Viel Glück, Agent Banane."
+  "closingLine": "Good luck, Agent Banana."
 }
