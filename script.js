@@ -1294,44 +1294,45 @@ function initVoices() {
   voiceReady = true;
 }
 
+function speakWithSpeechSynthesis(text) {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window)) {
+      restoreBackgroundAfterNarration();
+      resolve();
+      return;
+    }
+    safeStopSpeech();
+    const utterance = createNarrationUtterance(text);
+    const finish = () => {
+      restoreBackgroundAfterNarration();
+      resolve();
+    };
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    speechUtterance = utterance;
+    window.speechSynthesis.speak(utterance);
+  });
+}
+
+/** Plays narration; resolves when audio/TTS finishes so countdown can wait for the last word. */
 function speakMessage(text) {
   duckBackgroundForNarration();
   if (narrationAudio.currentSrc || narrationAudio.src) {
-    playAudioFile(narrationAudio, AUDIO.narration).then((played) => {
+    return playAudioFile(narrationAudio, AUDIO.narration).then((played) => {
       if (played) {
-        narrationAudio.addEventListener("ended", () => restoreBackgroundAfterNarration(), { once: true });
-        narrationAudio.addEventListener(
-          "error",
-          () => {
+        return new Promise((resolve) => {
+          const finish = () => {
             restoreBackgroundAfterNarration();
-          },
-          { once: true }
-        );
-      } else if ("speechSynthesis" in window) {
-        safeStopSpeech();
-        const utterance = createNarrationUtterance(text);
-        utterance.onend = () => {
-          restoreBackgroundAfterNarration();
-        };
-        speechUtterance = utterance;
-        window.speechSynthesis.speak(utterance);
-      } else {
-        restoreBackgroundAfterNarration();
+            resolve();
+          };
+          narrationAudio.addEventListener("ended", finish, { once: true });
+          narrationAudio.addEventListener("error", finish, { once: true });
+        });
       }
+      return speakWithSpeechSynthesis(text);
     });
-    return;
   }
-  if (!("speechSynthesis" in window)) {
-    restoreBackgroundAfterNarration();
-    return;
-  }
-  safeStopSpeech();
-  const utterance = createNarrationUtterance(text);
-  utterance.onend = () => {
-    restoreBackgroundAfterNarration();
-  };
-  speechUtterance = utterance;
-  window.speechSynthesis.speak(utterance);
+  return speakWithSpeechSynthesis(text);
 }
 
 function stopMediaAudio() {
@@ -1769,8 +1770,21 @@ async function runMission() {
     isRunning = false;
     return;
   }
-  speakMessage(msg);
+  const narrationDone = speakMessage(msg);
   await typeText(msg);
+  if (missionAbortRequested) {
+    isRunning = false;
+    return;
+  }
+  // Wait for narration to finish so the full countdown runs after the last spoken word.
+  await Promise.race([
+    narrationDone,
+    (async () => {
+      while (!missionAbortRequested) {
+        await wait(100);
+      }
+    })()
+  ]);
   if (missionAbortRequested) {
     isRunning = false;
     return;
