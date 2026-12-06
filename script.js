@@ -205,7 +205,7 @@ window.addEventListener("resize", () => {
 });
 
 /** Profiles reachable via URL (`?p=` / path). Other JSON files stay in `profiles/` but are not linked. */
-const PUBLIC_PROFILE_SLUGS = new Set(["default", "joern"]);
+const PUBLIC_PROFILE_SLUGS = new Set(["default", "joern", "charlotte"]);
 
 function getRequestedProfileSlug() {
   const querySlug = new URLSearchParams(window.location.search).get("p");

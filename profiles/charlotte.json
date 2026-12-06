@@ -1,0 +1,67 @@
+{
+  "recipientName": "Charlotte",
+  "agentName": "Lotti",
+  "recipientDob": "01-12-1999",
+  "profilePhoto": "./assets/profile/profile-charlotte.png",
+  "clearanceLevel": "OMEGA-CUTE",
+  "agentStatus": "ACTIVE (DANGEROUSLY SWEET)",
+  "agentCode": "CL-0112",
+  "agentAddress": "CLASSIFIED // SOMEWHERE ADORABLE",
+  "lastSeen": "Smiling at strangers for no operational reason, 01:12 CET",
+  "speciality": "CHARM OPS / HEART HACKING",
+  "favoriteIntel": "Anything soft, sweet, and slightly chaotic",
+  "profileFields": [
+    { "label": "Agent Alias", "key": "agentAlias" },
+    { "label": "Agent Code", "key": "agentCode" },
+    { "label": "Name", "key": "name" },
+    { "label": "Age", "key": "age" },
+    { "label": "Height", "value": "Pocket-sized threat" },
+    { "label": "Weight", "value": "Featherlight. High cuddle impact." },
+    { "label": "Hair Color", "value": "Soft-mode classified" },
+    { "label": "Eye Color", "value": "Illegal levels of sparkle" },
+    { "label": "Birthday Rank", "key": "birthdayRank" },
+    { "label": "Lie Detector", "value": "\"I am not that cute\" -> FALSE" },
+    { "label": "Address", "key": "address" },
+    { "label": "Last Seen", "key": "lastSeen" },
+    { "label": "Speciality", "key": "speciality" },
+    { "label": "Clearance", "key": "clearance" },
+    { "label": "Status", "key": "status" },
+    { "label": "Intelligence Level", "value": "Sweet. Sharp. Suspiciously effective." },
+    { "label": "Fitness Level", "value": "Sprint to cake. Skip the drama." },
+    { "label": "Energy Level", "value": "300% smile, 0% chill" },
+    { "label": "Favorite Intel", "key": "favoriteIntel" }
+  ],
+  "authDeniedMessages": [
+    "ACCESS DENIED. Agent Lotti, that password was not cute enough.",
+    "ACCESS DENIED. Even your smile cannot save this attempt.",
+    "ACCESS DENIED. Try again, sweetheart. Literally."
+  ],
+  "celebrationTitles": [
+    "Operation: Maximum Softness",
+    "Mission Accomplished, Agent Lotti",
+    "CLASSIFIED: Too Cute To Fail"
+  ],
+  "preMissionDiagnostics": [
+    "> calibrating smile weapons...",
+    "> deploying emergency cake protocol...",
+    "> warning: cuteness may cause spontaneous happiness..."
+  ],
+  "greeting": "Good evening",
+  "introLine": "Attention Agent Lotti: birthday protocol engaged. Serious behavior has been permanently replaced with cake and compliments.",
+  "yearLinePrefix": "As of this moment, you are officially entering Year",
+  "objectivesHeading": "Mission objectives:",
+  "objectives": [
+    "Accept every compliment. Resistance is futile and also rude.",
+    "Infiltrate the party. Extract dessert. Leave everyone smiling.",
+    "Upgrade happiness to levels that concern your enemies."
+  ],
+  "acceptanceLine": "If you choose to accept this mission, your {ageOrdinal} year will be your sweetest one yet.",
+  "selfDestructLineTemplate": "This message will self-destruct in {seconds} seconds. Your cuteness will not.",
+  "countdownSeconds": 5,
+  "countdownBeepFromSeconds": 5,
+  "messageStartDelayMs": 2500,
+  "narrationFile": "./assets/narration/narration-charlotte.mp3",
+  "narrationVoice": "en-US-ChristopherNeural",
+  "narrationRate": "-5%",
+  "closingLine": "Good luck, Agent Lotti."
+}
